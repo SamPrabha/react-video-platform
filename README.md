@@ -1,3 +1,6 @@
+# react-video-platform
+A YouTube-inspired video streaming web app built with React. Features dynamic routing, search functionality, API integration, reusable components, and optimized state management. Focused on scalable architecture, performance, and modern frontend best practices.
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
