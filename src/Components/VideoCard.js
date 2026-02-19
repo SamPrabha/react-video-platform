@@ -1,5 +1,6 @@
 export const VideoCard = ({ videoItem }) => {
-    console.log('this is from card', videoItem);
+    // console.log('this is from card', videoItem);
+    const viewCount = videoItem.statistics?.viewCount || "0";
     return (
         <div className="shadow-lg p-2 rounded-lg cursor-pointer">
             <img
@@ -17,7 +18,7 @@ export const VideoCard = ({ videoItem }) => {
             </p>
 
             <p className="text-gray-500 text-sm px-2 py-1">
-                {videoItem.statistics.viewCount} views
+                {viewCount} views
             </p>
         </div>
     )
