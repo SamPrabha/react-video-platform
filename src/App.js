@@ -7,6 +7,7 @@ import { Provider } from 'react-redux';
 import store from './Utils/store';
 import { MainContainer } from './Components/MainContainer';
 import { WatchVideo } from './Components/WatchVideo';
+import { MemoRefCallBack } from './Components/MemoRefCallBack';
 
 const appRouter = createBrowserRouter([
   {
@@ -20,6 +21,10 @@ const appRouter = createBrowserRouter([
       {
         path: 'watch',
         element: <WatchVideo />
+      },
+      {
+        path: 'otherHooks',
+        element: <MemoRefCallBack />
       }
     ]
   }
