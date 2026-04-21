@@ -4,13 +4,14 @@ import { useDispatch, useSelector } from "react-redux"
 import { addMsgs } from "../Utils/LiveChatsSlice";
 import { generateRandomMessage, generateRandomName } from "../Utils/helper";
 import submitMsg from "../assets/images/submitMsg.png";
-// import { v4 as uuidv4 } from "uuid";
+import { useTheme } from "../Utils/ThemeContext";
 
 export const LiveChats = () => {
-    const addMsgUseDiapatch = useDispatch(); // updating /adiing the msgs to the chat slice via reducer
+    const addMsgUseDiapatch = useDispatch();
     const chatMsgs = useSelector((store) => store.chat.messages);
     const [chatMsg, setChatMsg] = useState('');
-    // api polling
+    const { isDark } = useTheme();
+
     useEffect(() => {
         const timeInterval = setInterval(() => {
             addMsgUseDiapatch(addMsgs({
@@ -42,8 +43,18 @@ export const LiveChats = () => {
                     setChatMsg('');
                 }
             }>
-                <input type="text" className="w-full border border-gray-200 bg-pink-100 p-2 rounded-lg" value={chatMsg} onChange={(e) => setChatMsg(e.target.value)} />
-                <button type="button"> <img src={submitMsg} className="w-7" alt="submit" /> </button>
+                <input
+                    type="text"
+                    className={`w-full border p-2 rounded-lg transition-colors duration-300 ${isDark
+                        ? 'border-gray-600 bg-gray-700 text-white placeholder-gray-400'
+                        : 'border-gray-200 bg-pink-100 text-gray-900'
+                    }`}
+                    value={chatMsg}
+                    onChange={(e) => setChatMsg(e.target.value)}
+                />
+                <button type="button">
+                    <img src={submitMsg} className="w-7" alt="submit" />
+                </button>
             </form>
         </>
     )

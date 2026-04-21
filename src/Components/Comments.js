@@ -1,4 +1,5 @@
 import userImg from "../assets/images/user.png";
+import { useTheme } from "../Utils/ThemeContext";
 
 const commentsData = [
     {
@@ -96,27 +97,32 @@ const commentsData = [
 ];
 
 const Comment = ({ data }) => {
-    console.log(data);
     const { name, text, replies } = data;
+    const { isDark } = useTheme();
+
     return (
         <div className="flex py-2">
             <div className="justify-center py-2">
-                <img src={userImg} alt="user-avtar" className="w-8 h-8" />
+                <img src={userImg} alt="user-avatar" className="w-8 h-8" />
             </div>
             <div className="px-2">
                 <p><span className="font-bold">Name</span> : {name}</p>
-                <p><span className="font-bold">Comment</span> : {text}</p>
+                <p className={isDark ? 'text-gray-300' : 'text-gray-700'}>
+                    <span className="font-bold">Comment</span> : {text}
+                </p>
             </div>
         </div>
     )
 }
-// comments list
+
 const CommentsList = ({ data }) => {
+    const { isDark } = useTheme();
+
     return (
         data.map((comment) =>
             <div key={comment.id}>
                 <Comment data={comment} />
-                <div className="pl-4 ml-4 border-l-2 border-l-gray-200">
+                <div className={`pl-4 ml-4 border-l-2 ${isDark ? 'border-l-gray-600' : 'border-l-gray-200'}`}>
                     <CommentsList data={comment.replies} />
                 </div>
             </div>
@@ -124,11 +130,11 @@ const CommentsList = ({ data }) => {
     )
 }
 
-
-
 export const Comments = () => {
+    const { isDark } = useTheme();
+
     return (
-        <div className="py-2">
+        <div className={`py-2 transition-colors duration-300 ${isDark ? 'text-white' : 'text-gray-900'}`}>
             <h1 className="text-lg font-bold">Comments :</h1>
             <CommentsList data={commentsData} />
         </div>
